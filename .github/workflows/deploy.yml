@@ -1,10 +1,10 @@
 name: Deploy Heritage Samuel portfolio
-
 on:
   push:
     branches: [main]
     paths:
-      - "heritage-site-bundle.zip"
+      - "index.html"
+      - "assets/parts/**"
       - ".github/workflows/deploy.yml"
   workflow_dispatch:
 
@@ -26,12 +26,14 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
-      - name: Extract portfolio website
+      - name: Assemble website
         run: |
-          test -f heritage-site-bundle.zip
-          mkdir -p site
-          unzip -o heritage-site-bundle.zip -d site
-          test -f site/index.html
+          mkdir -p site/assets
+          cp index.html site/index.html
+          cat assets/parts/part-*.b64 | base64 -d > site/assets/heritage-work.webp
+          test -s site/index.html
+          test -s site/assets/heritage-work.webp
+          file site/assets/heritage-work.webp
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
       - name: Upload Pages artifact

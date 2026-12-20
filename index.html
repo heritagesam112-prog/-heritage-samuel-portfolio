@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#09090d">
+  <meta name="description" content="Heritage Samuel is a social media manager and content creator focused on strategy, short-form content and visual storytelling for growing brands.">
+  <title>Heritage Samuel — Social Media Management</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+    :root{--bg:#09090d;--panel:#14151b;--panel2:#1b1d25;--ink:#f7f7f8;--muted:#a3a5af;--red:#e32636;--line:rgba(255,255,255,.1);--max:1180px}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:"DM Sans",Arial,sans-serif;line-height:1.6}
+    a{color:inherit;text-decoration:none}button{font:inherit}img{max-width:100%;display:block}
+    .wrap{width:min(calc(100% - 44px),var(--max));margin:auto}.topbar{height:78px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
+    .brand{font:700 1.12rem "Space Grotesk",sans-serif;letter-spacing:.09em}.brand b{color:var(--red)}.nav{display:flex;align-items:center;gap:28px;color:#c5c6cd;font-size:.9rem}.nav a:hover{color:#fff}
+    .nav-cta,.btn{border:0;border-radius:7px;padding:12px 18px;background:var(--red);color:#fff;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:transform .2s,background .2s}
+    .nav-cta:hover,.btn:hover{background:#bf1828;transform:translateY(-2px)}.btn.secondary{background:#292b33;border:1px solid var(--line)}.btn.secondary:hover{background:#383a44}
+    .hero{min-height:630px;display:grid;grid-template-columns:1.12fr .88fr;align-items:center;gap:42px;padding:62px 0 76px;position:relative}
+    .eyebrow{color:#ff6671;text-transform:uppercase;letter-spacing:.18em;font-size:.74rem;font-weight:700;display:flex;align-items:center;gap:10px}.eyebrow:before{content:"";width:26px;height:2px;background:var(--red)}
+    h1,h2,h3,p{margin-top:0}h1{font:700 clamp(3.1rem,6vw,5.5rem)/.98 "Space Grotesk",sans-serif;letter-spacing:-.065em;margin:23px 0 22px;max-width:760px}
+    h1 span{color:var(--red)}.lead{font-size:1.08rem;color:#c4c5cc;max-width:590px;line-height:1.8}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+    .hero-art{position:relative;background:linear-gradient(135deg,#27202a,#13161d 55%,#241017);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:0 25px 90px rgba(0,0,0,.45);transform:rotate(1.5deg)}
+    .hero-art:before{content:"";position:absolute;inset:-12px 18px 18px -12px;border:1px solid rgba(227,38,54,.35);border-radius:18px;z-index:-1}
+    .hero-art img{width:100%;max-height:470px;object-fit:cover;object-position:center;border-radius:10px}
+    .art-label{display:flex;justify-content:space-between;gap:12px;padding:13px 3px 1px;color:#bbb;font-size:.72rem;letter-spacing:.13em;text-transform:uppercase}
+    .section{padding:76px 0;border-top:1px solid var(--line)}.section-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:27px}
+    .kicker{font-size:.72rem;color:#f36a75;letter-spacing:.18em;text-transform:uppercase;font-weight:700}.section h2{font:700 clamp(2rem,3.8vw,3.25rem)/1.05 "Space Grotesk",sans-serif;letter-spacing:-.05em;margin:10px 0 0}
+    .section-head p{color:var(--muted);max-width:390px;margin:0;font-size:.94rem}
+    .shelf{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
+    .tile{position:relative;min-height:285px;overflow:hidden;border-radius:12px;border:1px solid var(--line);background:#20202a;isolation:isolate;transition:transform .25s,border-color .25s}
+    .tile:hover{transform:translateY(-6px) scale(1.012);border-color:rgba(227,38,54,.6)}
+    .tile-bg{position:absolute;inset:0;z-index:-2;transition:transform .35s}.tile:hover .tile-bg{transform:scale(1.06)}
+    .tile:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(0,0,0,.05) 0%,rgba(0,0,0,.22) 35%,rgba(0,0,0,.92) 100%)}
+    .tile-content{position:absolute;left:20px;right:20px;bottom:18px}.tile small{color:#ffadb3;text-transform:uppercase;letter-spacing:.16em;font-size:.66rem;font-weight:700}.tile h3{font:700 1.55rem/1.08 "Space Grotesk",sans-serif;margin:8px 0 7px}.tile p{color:#d1d1d6;font-size:.85rem;margin:0;max-width:300px}
+    .tile .open{position:absolute;right:17px;top:17px;width:36px;height:36px;border:1px solid rgba(255,255,255,.3);border-radius:50%;display:grid;place-items:center;background:rgba(0,0,0,.28);color:#fff}
+    .wellness{background:radial-gradient(circle at 75% 12%,#b88e73,#6e504a 36%,#1f222a 76%)}.therapy{background:radial-gradient(circle at 70% 18%,#22a9dd,#053a67 49%,#08182c)}.beauty{background:radial-gradient(circle at 75% 18%,#e2a8dc,#7d286f 52%,#241329)}.retail{background:radial-gradient(circle at 73% 15%,#ffe04b,#e55c21 48%,#451623)}.fashion{background:radial-gradient(circle at 30% 15%,#ed26ae,#4620a0 50%,#11172f)}.travel{background:radial-gradient(circle at 70% 20%,#34b7e5,#124b94 48%,#07162e)}
+    .tile-mark{position:absolute;top:25px;left:22px;font:700 2rem "Space Grotesk",sans-serif;color:rgba(255,255,255,.85);letter-spacing:-.08em}
+    .split{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:center}.work-board{border:1px solid var(--line);border-radius:14px;background:#14151b;padding:12px;box-shadow:0 20px 60px rgba(0,0,0,.25)}.work-board img{border-radius:8px;width:100%;height:auto}
+    .split-copy p{color:#bfc0c8;line-height:1.85}.tags{display:flex;gap:9px;flex-wrap:wrap;margin:22px 0}.tag{font-size:.76rem;color:#ddd;background:#20222a;border:1px solid var(--line);padding:7px 11px;border-radius:40px}
+    .services{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.service{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:22px;min-height:175px}.service .num{color:var(--red);font:700 .8rem "Space Grotesk"}.service h3{font:600 1.1rem "Space Grotesk";margin:11px 0 7px}.service p{color:var(--muted);font-size:.88rem;margin:0}
+    .process{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}.step{border-top:2px solid var(--red);padding-top:18px}.step strong{font:700 1.5rem "Space Grotesk"}.step h3{margin:7px 0;font:600 1.1rem "Space Grotesk"}.step p{color:var(--muted);font-size:.9rem}
+    .cta{padding:54px;border:1px solid rgba(227,38,54,.35);border-radius:16px;background:radial-gradient(ellipse at 90% 10%,rgba(227,38,54,.2),transparent 44%),#14151b;display:flex;justify-content:space-between;align-items:center;gap:25px}
+    .cta h2{font:700 clamp(2rem,4vw,3.4rem)/1.05 "Space Grotesk";letter-spacing:-.05em;margin:8px 0 12px}.cta p{color:#b9bbc4;margin:0}
+    footer{padding:30px 0 42px;color:#888b95;font-size:.82rem}.foot{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:22px}
+    dialog{max-width:min(540px,calc(100% - 28px));border:1px solid #454751;background:#15161d;color:#f8f8f9;border-radius:14px;padding:28px;box-shadow:0 30px 100px #000}dialog::backdrop{background:rgba(0,0,0,.78);backdrop-filter:blur(4px)}dialog h2{font:700 1.8rem "Space Grotesk"}dialog p{color:#c0c1c9}.dialog-close{float:right;border:1px solid var(--line);background:#252730;color:#fff;border-radius:7px;padding:7px 11px;cursor:pointer}
+    @media(max-width:850px){.hero{grid-template-columns:1fr;min-height:0;padding:64px 0}.hero-art{max-width:520px;width:90%;margin:8px auto 0}.shelf{grid-template-columns:repeat(2,1fr)}.split{grid-template-columns:1fr;gap:32px}.services{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:560px){.wrap{width:min(calc(100% - 30px),var(--max))}.topbar{height:68px}.nav{gap:12px;font-size:.78rem}.nav a:not(.nav-cta){display:none}.nav-cta{padding:9px 12px}.hero{padding:52px 0 60px;gap:26px}h1{font-size:clamp(3rem,15vw,4.4rem)}.lead{font-size:1rem}.section{padding:58px 0}.section-head{display:block}.section-head p{margin-top:12px}.shelf{grid-template-columns:1fr}.tile{min-height:260px}.services,.process{grid-template-columns:1fr}.cta{padding:28px;display:block}.cta .btn{margin-top:20px}.hero-art{width:100%}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
+  </style>
+</head>
+<body>
+  <header class="wrap topbar">
+    <a class="brand" href="#home" aria-label="Heritage Samuel home">HERITAGE <b>SAMUEL</b></a>
+    <nav class="nav" aria-label="Main navigation">
+      <a href="#work">Work</a><a href="#services">Services</a><a href="#about">About</a>
+      <a class="nav-cta" href="#contact">Let's talk <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+
+  <main id="home" class="wrap">
+    <section class="hero">
+      <div>
+        <div class="eyebrow">Social media management · Content creation</div>
+        <h1>MAKE YOUR BRAND <span>IMPOSSIBLE</span> TO SCROLL PAST.</h1>
+        <p class="lead">I help brands build a stronger social presence through thoughtful content strategy, scroll-stopping creative and consistent social media management.</p>
+        <div class="actions">
+          <a class="btn" href="#work">Explore selected work <span aria-hidden="true">↓</span></a>
+          <a class="btn secondary" href="#services">What I do</a>
+        </div>
+      </div>
+      <div class="hero-art">
+        <img src="assets/heritage-work.webp" alt="A collection of original social media design samples by Heritage Samuel">
+        <div class="art-label"><span>Selected creative work</span><span>01 — 11</span></div>
+      </div>
+    </section>
+
+    <section id="work" class="section">
+      <div class="section-head">
+        <div><div class="kicker">Now showing</div><h2>Selected productions.</h2></div>
+        <p>A selection of original design work across wellness, healthcare, beauty, retail and travel.</p>
+      </div>
+      <div class="shelf">
+        <article class="tile" data-title="The Wellness Planner" data-copy="A content-planning dashboard concept created for a life-coaching brand. The design focuses on clear monthly planning, platform mix, content formats and publishing status.">
+          <div class="tile-bg wellness"></div><div class="tile-mark">01</div><span class="open">↗</span>
+          <div class="tile-content"><small>Planning · Content systems</small><h3>The Wellness Planner</h3><p>Making content feel organised and intentional.</p></div>
+        </article>
+        <article class="tile" data-title="Movement, Made Clear" data-copy="A four-panel educational social carousel for a physical-therapy theme, using a consistent blue visual system, concise headlines and clear supporting information.">
+          <div class="tile-bg therapy"></div><div class="tile-mark">02</div><span class="open">↗</span>
+          <div class="tile-content"><small>Healthcare · Carousel design</small><h3>Movement, Made Clear</h3><p>Educational content with a strong visual rhythm.</p></div>
+        </article>
+        <article class="tile" data-title="The Glow Edit" data-copy="A beauty and skincare promotional design collection exploring product visibility, campaign messaging and a consistent purple brand palette.">
+          <div class="tile-bg beauty"></div><div class="tile-mark">03</div><span class="open">↗</span>
+          <div class="tile-content"><small>Beauty · Product promotion</small><h3>The Glow Edit</h3><p>Product-led creative for skincare content.</p></div>
+        </article>
+        <article class="tile" data-title="The X Shoe Brand" data-copy="A bold promotional graphic for a footwear sale, combining an energetic colour palette, a prominent offer and a clear shopping call to action.">
+          <div class="tile-bg retail"></div><div class="tile-mark">04</div><span class="open">↗</span>
+          <div class="tile-content"><small>Retail · Promotional design</small><h3>The X Shoe Brand</h3><p>Sale creative designed to catch attention.</p></div>
+        </article>
+        <article class="tile" data-title="The Nexora Collection" data-copy="A series of colourful fashion and e-commerce promotional posts built around product discovery, new arrivals and seasonal offers.">
+          <div class="tile-bg fashion"></div><div class="tile-mark">05</div><span class="open">↗</span>
+          <div class="tile-content"><small>Fashion · E-commerce content</small><h3>The Nexora Collection</h3><p>A flexible visual system for retail posts.</p></div>
+        </article>
+        <article class="tile" data-title="Skyline Travel" data-copy="A travel campaign flyer concept combining destination imagery, package details and a prominent campaign message in a bright blue visual style.">
+          <div class="tile-bg travel"></div><div class="tile-mark">06</div><span class="open">↗</span>
+          <div class="tile-content"><small>Travel · Campaign design</small><h3>Skyline Travel</h3><p>Travel storytelling with clear information hierarchy.</p></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section split" id="about">
+      <div class="work-board"><img src="assets/heritage-work.webp" alt="Original social media design collection" loading="lazy"></div>
+      <div class="split-copy">
+        <div class="kicker">The creative catalogue</div>
+        <h2>Different industries. One thoughtful approach.</h2>
+        <p>I'm Heritage Samuel, a social media manager and content creator. My work brings together planning, visual storytelling and consistent brand communication.</p>
+        <p>From educational carousels to product promotions, I focus on making content clear, cohesive and useful to the people it's meant to reach.</p>
+        <div class="tags"><span class="tag">Content strategy</span><span class="tag">Instagram design</span><span class="tag">Reels</span><span class="tag">Social media management</span><span class="tag">Content calendars</span></div>
+        <a class="btn secondary" href="https://dhstudios11.pixieset.com/socialmediadesignforwellnessandcoaches/" target="_blank" rel="noopener">View full portfolio collection ↗</a>
+      </div>
+    </section>
+
+    <section id="services" class="section">
+      <div class="section-head"><div><div class="kicker">What I bring to the table</div><h2>Services built around your socials.</h2></div><p>Creative execution and account support designed to keep your brand consistent and active.</p></div>
+      <div class="services">
+        <div class="service"><span class="num">01 / STRATEGY</span><h3>Social Media Strategy</h3><p>Content direction, audience themes and practical planning.</p></div>
+        <div class="service"><span class="num">02 / CREATION</span><h3>Content Creation</h3><p>Branded posts, carousels, captions and short-form concepts.</p></div>
+        <div class="service"><span class="num">03 / VIDEO</span><h3>Instagram Reels</h3><p>Hooks, structure, editing direction and on-screen messaging.</p></div>
+        <div class="service"><span class="num">04 / MANAGEMENT</span><h3>Publishing & Management</h3><p>Content calendars, scheduling and consistent publishing.</p></div>
+        <div class="service"><span class="num">05 / COMMUNITY</span><h3>Community Management</h3><p>Thoughtful audience interaction and comment support.</p></div>
+        <div class="service"><span class="num">06 / INSIGHTS</span><h3>Performance Reporting</h3><p>Reviewing content performance and identifying next steps.</p></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head"><div><div class="kicker">The workflow</div><h2>Plan it. Create it. Manage it.</h2></div></div>
+      <div class="process">
+        <div class="step"><strong>01</strong><h3>Understand the brand</h3><p>Clarify goals, audience, content pillars and visual direction.</p></div>
+        <div class="step"><strong>02</strong><h3>Build the content</h3><p>Develop the creative, captions and publishing plan around the strategy.</p></div>
+        <div class="step"><strong>03</strong><h3>Manage and improve</h3><p>Publish consistently, pay attention to the audience and refine the approach.</p></div>
+      </div>
+    </section>
+
+    <section id="contact" class="section">
+      <div class="cta">
+        <div><div class="kicker">Next up</div><h2>Let's give your brand a stronger presence.</h2><p>Explore the collection and see how we can shape your next content chapter.</p></div>
+        <a class="btn" href="https://dhstudios11.pixieset.com/socialmediadesignforwellnessandcoaches/" target="_blank" rel="noopener">Explore the full collection ↗</a>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><div class="foot"><span class="brand">HERITAGE <b>SAMUEL</b></span><span>Social media management · Content creation</span><span>© <span id="year"></span> Heritage Samuel</span></div></footer>
+
+  <dialog id="projectDialog">
+    <button class="dialog-close" onclick="document.getElementById('projectDialog').close()">Close ×</button>
+    <div class="kicker">Selected work</div><h2 id="dialogTitle"></h2><p id="dialogCopy"></p>
+    <a class="btn secondary" href="https://dhstudios11.pixieset.com/socialmediadesignforwellnessandcoaches/" target="_blank" rel="noopener">View portfolio collection ↗</a>
+  </dialog>
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+    document.querySelectorAll(".tile").forEach(card => {
+      card.tabIndex = 0; card.setAttribute("role","button"); card.setAttribute("aria-label","View " + card.dataset.title);
+      const open = () => {
+        document.getElementById("dialogTitle").textContent = card.dataset.title;
+        document.getElementById("dialogCopy").textContent = card.dataset.copy;
+        document.getElementById("projectDialog").showModal();
+      };
+      card.addEventListener("click",open);
+      card.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();open();}});
+    });
+  </script>
+</body>
+</html>
