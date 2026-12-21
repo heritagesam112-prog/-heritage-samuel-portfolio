@@ -12,10 +12,17 @@
     *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:"DM Sans",Arial,sans-serif;line-height:1.6}
     a{color:inherit;text-decoration:none}button{font:inherit}img{max-width:100%;display:block}
     .wrap{width:min(calc(100% - 44px),var(--max));margin:auto}.topbar{height:78px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
+    .nav-shell{position:sticky;top:0;z-index:60;transition:background .45s ease,box-shadow .45s ease,backdrop-filter .45s ease}
+    .nav-shell.is-stuck{background:rgba(9,9,13,.86);backdrop-filter:blur(16px) saturate(1.25);box-shadow:0 1px 0 var(--line),0 16px 40px rgba(0,0,0,.42)}
+    section[id]{scroll-margin-top:96px}
     .brand{font:700 1.12rem "Space Grotesk",sans-serif;letter-spacing:.09em}.brand b{color:var(--red)}.nav{display:flex;align-items:center;gap:28px;color:#c5c6cd;font-size:.9rem}.nav a:hover{color:#fff}
+    .nav a:not(.nav-cta){position:relative;transition:color .25s ease}
+    .nav a:not(.nav-cta):after{content:"";position:absolute;left:0;right:0;bottom:-7px;height:1px;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform .35s cubic-bezier(.22,1,.36,1)}
+    .nav a:not(.nav-cta):hover:after,.nav a:not(.nav-cta):focus-visible:after{transform:scaleX(1)}
     .nav-cta,.btn{border:0;border-radius:7px;padding:12px 18px;background:var(--red);color:#fff;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:transform .2s,background .2s}
     .nav-cta:hover,.btn:hover{background:#bf1828;transform:translateY(-2px)}.btn.secondary{background:#292b33;border:1px solid var(--line)}.btn.secondary:hover{background:#383a44}
     .hero{min-height:630px;display:grid;grid-template-columns:1.12fr .88fr;align-items:center;gap:42px;padding:62px 0 76px;position:relative}
+    .hero:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(58% 52% at 74% 36%,rgba(227,38,54,.18),transparent 72%);opacity:.85;pointer-events:none}
     .eyebrow{color:#ff6671;text-transform:uppercase;letter-spacing:.18em;font-size:.74rem;font-weight:700;display:flex;align-items:center;gap:10px}.eyebrow:before{content:"";width:26px;height:2px;background:var(--red)}
     h1,h2,h3,p{margin-top:0}h1{font:700 clamp(3.1rem,6vw,5.5rem)/.98 "Space Grotesk",sans-serif;letter-spacing:-.065em;margin:23px 0 22px;max-width:760px}
     h1 span{color:var(--red)}.lead{font-size:1.08rem;color:#c4c5cc;max-width:590px;line-height:1.8}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
@@ -27,16 +34,32 @@
     .section{padding:76px 0;border-top:1px solid var(--line)}.section-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:27px}
     .kicker{font-size:.72rem;color:#f36a75;letter-spacing:.18em;text-transform:uppercase;font-weight:700}.section h2{font:700 clamp(2rem,3.8vw,3.25rem)/1.05 "Space Grotesk",sans-serif;letter-spacing:-.05em;margin:10px 0 0}
     .section-head p{color:var(--muted);max-width:390px;margin:0;font-size:.94rem}
-    .shelf{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
-    .tile{position:relative;display:flex;flex-direction:column;overflow:hidden;border-radius:12px;border:1px solid var(--line);background:#0d0e13;isolation:isolate;cursor:pointer;transition:transform .25s,border-color .25s}
-    .tile:hover,.tile:focus-visible{transform:translateY(-6px) scale(1.012);border-color:rgba(227,38,54,.6)}
+    .row{position:relative}
+    .rail{display:flex;gap:17px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x proximity;scroll-behavior:smooth;padding:24px 0 30px;margin:-24px 0 -30px;scrollbar-width:none;-ms-overflow-style:none}
+    .rail::-webkit-scrollbar{display:none}
+    .rail:focus-visible{outline:2px solid var(--red);outline-offset:4px;border-radius:10px}
+    .rail>.tile{flex:0 0 calc((100% - 34px)/3);scroll-snap-align:start}
+    .rail-btn{position:absolute;top:calc(50% - 3px);z-index:3;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.22);background:rgba(9,9,13,.8);color:#fff;display:grid;place-items:center;cursor:pointer;backdrop-filter:blur(10px);box-shadow:0 10px 30px rgba(0,0,0,.45);transform:translateY(-50%);transition:opacity .3s ease,background .25s ease,transform .3s cubic-bezier(.22,1,.36,1)}
+    .rail-btn:hover{background:var(--red);border-color:transparent;transform:translateY(-50%) scale(1.08)}
+    .rail-btn:focus-visible{outline:2px solid #fff;outline-offset:2px}
+    .rail-prev{left:8px}.rail-next{right:8px}
+    .row.at-start .rail-prev,.row.at-end .rail-next{opacity:0;pointer-events:none}
+    @media(hover:hover){.rail-btn{opacity:0}.row:hover .rail-btn,.rail-btn:focus-visible{opacity:1}}
+    @media(max-width:700px){.rail-btn{display:none}}
+    .tile{position:relative;display:flex;flex-direction:column;overflow:hidden;border-radius:12px;border:1px solid var(--line);background:#0d0e13;isolation:isolate;cursor:pointer;transition:transform .42s cubic-bezier(.22,1,.36,1),border-color .3s ease,box-shadow .42s ease}
+    .tile:hover,.tile:focus-visible{transform:translateY(-6px) scale(1.03);border-color:rgba(227,38,54,.65);box-shadow:0 18px 34px -6px rgba(0,0,0,.62),0 0 0 1px rgba(227,38,54,.18);z-index:2}
+    .tile:focus-visible{outline:2px solid var(--red);outline-offset:3px}
     .tile-ambient{position:absolute;inset:0;z-index:-2;background-size:cover;background-position:center;filter:blur(26px) saturate(1.15);opacity:.5;transform:scale(1.08);transition:transform .35s}
     .tile:hover .tile-ambient{transform:scale(1.16)}
     .tile:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(9,9,13,.18) 0%,rgba(9,9,13,.42) 45%,rgba(9,9,13,.97) 100%)}
     .tile-shot{position:relative;aspect-ratio:4/5;padding:14px 14px 0}
-    .tile-cover{width:100%;height:100%;object-fit:contain;object-position:center;border-radius:6px;filter:drop-shadow(0 12px 30px rgba(0,0,0,.6))}
+    .tile-cover{width:100%;height:100%;object-fit:contain;object-position:center;border-radius:6px;filter:drop-shadow(0 12px 30px rgba(0,0,0,.6));transition:filter .45s ease}
+    .tile:hover .tile-cover,.tile:focus-visible .tile-cover{filter:drop-shadow(0 18px 38px rgba(0,0,0,.7)) brightness(1.05)}
     .tile-content{position:relative;padding:16px 20px 20px;margin-top:auto}.tile small{color:#ffadb3;text-transform:uppercase;letter-spacing:.16em;font-size:.66rem;font-weight:700}.tile h3{font:700 1.3rem/1.14 "Space Grotesk",sans-serif;margin:8px 0 7px}.tile p{color:#d1d1d6;font-size:.85rem;margin:0;max-width:300px}
-    .tile .open{position:absolute;right:14px;top:14px;width:34px;height:34px;border:1px solid rgba(255,255,255,.35);border-radius:50%;display:grid;place-items:center;background:rgba(9,9,13,.55);color:#fff;z-index:1}
+    .tile .open{position:absolute;right:14px;top:14px;width:34px;height:34px;border:1px solid rgba(255,255,255,.35);border-radius:50%;display:grid;place-items:center;background:rgba(9,9,13,.55);color:#fff;z-index:1;transition:background .3s ease,border-color .3s ease,transform .35s cubic-bezier(.22,1,.36,1)}
+    .tile:hover .open,.tile:focus-visible .open{background:var(--red);border-color:transparent;transform:rotate(45deg)}
+    .tile-cta{position:absolute;right:56px;top:14px;z-index:1;padding:9px 14px;border-radius:999px;background:var(--red);color:#fff;font:700 .72rem/1 "DM Sans",Arial,sans-serif;letter-spacing:.04em;white-space:nowrap;opacity:0;transform:translateX(10px) scale(.94);transform-origin:right center;transition:opacity .3s ease,transform .38s cubic-bezier(.22,1,.36,1);pointer-events:none}
+    .tile:hover .tile-cta,.tile:focus-visible .tile-cta{opacity:1;transform:none}
     .split{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:center}.work-board{border:1px solid var(--line);border-radius:14px;background:#14151b;padding:12px;box-shadow:0 20px 60px rgba(0,0,0,.25)}
     .board-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.work-board img{border-radius:8px;width:100%;height:auto;object-fit:contain}
     .split-copy p{color:#bfc0c8;line-height:1.85}.tags{display:flex;gap:9px;flex-wrap:wrap;margin:22px 0}.tag{font-size:.76rem;color:#ddd;background:#20222a;border:1px solid var(--line);padding:7px 11px;border-radius:40px}
@@ -48,12 +71,36 @@
     dialog{width:fit-content;max-width:min(960px,calc(100% - 28px));max-height:calc(100% - 32px);border:1px solid #454751;background:#15161d;color:#f8f8f9;border-radius:14px;padding:24px;box-shadow:0 30px 100px #000}dialog::backdrop{background:rgba(0,0,0,.82);backdrop-filter:blur(4px)}dialog h2{font:700 1.8rem "Space Grotesk"}dialog p{color:#c0c1c9;max-width:640px}.dialog-close{float:right;border:1px solid var(--line);background:#252730;color:#fff;border-radius:7px;padding:7px 11px;cursor:pointer}
     .dialog-shot{background:#0b0c11;border:1px solid var(--line);border-radius:10px;padding:10px;display:grid;place-items:center;margin:34px 0 16px}
     .dialog-shot img{width:auto;height:auto;max-width:100%;max-height:78vh;object-fit:contain;border-radius:6px}
-    @media(max-width:850px){.hero{grid-template-columns:1fr;min-height:0;padding:64px 0}.hero-art{max-width:520px;width:90%;margin:8px auto 0}.shelf{grid-template-columns:repeat(2,1fr)}.split{grid-template-columns:1fr;gap:32px}.services{grid-template-columns:repeat(2,1fr)}}
-    @media(max-width:560px){.wrap{width:min(calc(100% - 30px),var(--max))}.topbar{height:68px}.nav{gap:12px;font-size:.78rem}.nav a:not(.nav-cta){display:none}.nav-cta{padding:9px 12px}.hero{padding:52px 0 60px;gap:26px}h1{font-size:clamp(3rem,15vw,4.4rem)}.lead{font-size:1rem}.section{padding:58px 0}.section-head{display:block}.section-head p{margin-top:12px}.shelf{grid-template-columns:1fr}.services,.process{grid-template-columns:1fr}.cta{padding:28px;display:block}.cta .btn{margin-top:20px}.hero-art{width:100%}dialog{padding:18px}.dialog-shot{margin-top:30px}.dialog-shot img{max-height:62vh}}
-    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
+    /* ── Motion system ───────────────────────────────────────────────── */
+    @keyframes riseIn{from{opacity:0;translate:0 26px}to{opacity:1;translate:0 0}}
+    @keyframes artIn{from{opacity:0;transform:rotate(1.5deg) scale(1.06) translateY(14px)}to{opacity:1;transform:rotate(1.5deg) scale(1) translateY(0)}}
+    @keyframes glowIn{from{opacity:0;scale:.9}to{opacity:.85;scale:1}}
+    @keyframes dialogIn{from{opacity:0;transform:translateY(16px) scale(.955)}to{opacity:1;transform:none}}
+    @keyframes dialogOut{from{opacity:1;transform:none}to{opacity:0;transform:translateY(10px) scale(.97)}}
+    @keyframes backdropIn{from{opacity:0}to{opacity:1}}
+    @keyframes backdropOut{from{opacity:1}to{opacity:0}}
+    html.motion .hero-copy>*{opacity:0;animation:riseIn .9s cubic-bezier(.22,1,.36,1) both}
+    html.motion .hero-copy>:nth-child(1){animation-delay:.06s}
+    html.motion .hero-copy>:nth-child(2){animation-delay:.18s}
+    html.motion .hero-copy>:nth-child(3){animation-delay:.3s}
+    html.motion .hero-copy>:nth-child(4){animation-delay:.44s}
+    html.motion .hero-art{opacity:0;animation:artIn 1.25s cubic-bezier(.22,1,.36,1) .16s both}
+    html.motion .hero:before{animation:glowIn 2.2s cubic-bezier(.22,1,.36,1) both}
+    html.reveal .js-reveal{opacity:0;translate:0 24px;transition:opacity .85s cubic-bezier(.22,1,.36,1),translate .85s cubic-bezier(.22,1,.36,1);transition-delay:var(--d,0ms)}
+    html.reveal .js-reveal.in{opacity:1;translate:0 0}
+    dialog[open]{animation:dialogIn .34s cubic-bezier(.22,1,.36,1) both}
+    dialog[open]::backdrop{animation:backdropIn .34s ease both}
+    dialog[open].closing{animation:dialogOut .2s ease-in both}
+    dialog[open].closing::backdrop{animation:backdropOut .2s ease-in both}
+
+    @media(max-width:850px){.hero{grid-template-columns:1fr;min-height:0;padding:64px 0}.hero-art{max-width:520px;width:90%;margin:8px auto 0}.rail>.tile{flex-basis:calc((100% - 17px)/2)}.split{grid-template-columns:1fr;gap:32px}.services{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:560px){.wrap{width:min(calc(100% - 30px),var(--max))}.topbar{height:68px}.nav{gap:12px;font-size:.78rem}.nav a:not(.nav-cta){display:none}.nav-cta{padding:9px 12px}.hero{padding:52px 0 60px;gap:26px}h1{font-size:clamp(3rem,15vw,4.4rem)}.lead{font-size:1rem}.section{padding:58px 0}.section-head{display:block}.section-head p{margin-top:12px}.rail{gap:14px;scroll-snap-type:x mandatory}.rail>.tile{flex-basis:78%}.services,.process{grid-template-columns:1fr}.cta{padding:28px;display:block}.cta .btn{margin-top:20px}.hero-art{width:100%}dialog{padding:18px}.dialog-shot{margin-top:30px}.dialog-shot img{max-height:62vh}}
+    @media(prefers-reduced-motion:reduce){html,.rail{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
   </style>
+  <script>if(window.matchMedia&&!window.matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("motion");</script>
 </head>
 <body>
+  <div class="nav-shell">
   <header class="wrap topbar">
     <a class="brand" href="#home" aria-label="Heritage Samuel home">HERITAGE <b>SAMUEL</b></a>
     <nav class="nav" aria-label="Main navigation">
@@ -61,10 +108,11 @@
       <a class="nav-cta" href="#contact">Let's talk <span aria-hidden="true">↗</span></a>
     </nav>
   </header>
+  </div>
 
   <main id="home" class="wrap">
     <section class="hero">
-      <div>
+      <div class="hero-copy">
         <div class="eyebrow">Social media management · Content creation</div>
         <h1>MAKE YOUR BRAND <span>IMPOSSIBLE</span> TO SCROLL PAST.</h1>
         <p class="lead">I help brands build a stronger social presence through thoughtful content strategy, scroll-stopping creative and consistent social media management.</p>
@@ -93,91 +141,113 @@
         <div><div class="kicker">Now showing</div><h2>Selected productions.</h2></div>
         <p>A selection of original design work across wellness, healthcare, beauty, retail, travel and food.</p>
       </div>
-      <div class="shelf">
+      <div class="row">
+        <button class="rail-btn rail-prev" type="button" aria-label="Previous projects" aria-controls="workRail">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="rail" id="workRail" tabindex="0" aria-label="Selected productions, scroll horizontally">
         <article class="tile" data-title="The Fit Coach Content Planner" data-copy="A monthly content planner built around platform, content format and publishing status, created for a fitness coaching brand." data-image="assets/work/design-01.webp">
           <div class="tile-ambient" style="background-image:url('assets/work/design-01.webp')" aria-hidden="true"></div>
+          <span class="tile-cta" aria-hidden="true">View project</span>
           <span class="open" aria-hidden="true">↗</span>
           <div class="tile-shot"><img class="tile-cover" src="assets/work/design-01.webp" width="720" height="1080" alt="The Fit Coach monthly content planner design" loading="lazy" decoding="async"></div>
           <div class="tile-content"><small>Planning · Content systems</small><h3>The Fit Coach Content Planner</h3><p>Making content feel organised and intentional.</p></div>
         </article>
         <article class="tile" data-title="Better Mindset Planner" data-copy="A content-planning dashboard that brings posts, views and pending work together, giving a life-coaching brand one clear monthly overview." data-image="assets/work/design-02.webp">
           <div class="tile-ambient" style="background-image:url('assets/work/design-02.webp')" aria-hidden="true"></div>
+          <span class="tile-cta" aria-hidden="true">View project</span>
           <span class="open" aria-hidden="true">↗</span>
           <div class="tile-shot"><img class="tile-cover" src="assets/work/design-02.webp" width="1028" height="1080" alt="Better Mindset content planning dashboard design" loading="lazy" decoding="async"></div>
           <div class="tile-content"><small>Planning · Content systems</small><h3>Better Mindset Planner</h3><p>A clear monthly overview of the content plan.</p></div>
         </article>
         <article class="tile" data-title="Skintific Pure Stella" data-copy="A product-led toner design built on a fresh green palette, with the product benefit leading the layout and a direct order prompt." data-image="assets/work/design-03.webp">
           <div class="tile-ambient" style="background-image:url('assets/work/design-03.webp')" aria-hidden="true"></div>
+          <span class="tile-cta" aria-hidden="true">View project</span>
           <span class="open" aria-hidden="true">↗</span>
           <div class="tile-shot"><img class="tile-cover" src="assets/work/design-03.webp" width="736" height="920" alt="Skintific Pure Stella toner product design" loading="lazy" decoding="async"></div>
           <div class="tile-content"><small>Beauty · Product promotion</small><h3>Skintific Pure Stella</h3><p>Product-led creative for a skincare launch.</p></div>
         </article>
         <article class="tile" data-title="Biroé UV" data-copy="A sunscreen campaign that pairs lifestyle imagery with a clear SPF message, keeping the brand voice light and summery throughout." data-image="assets/work/design-04.webp">
           <div class="tile-ambient" style="background-image:url('assets/work/design-04.webp')" aria-hidden="true"></div>
+          <span class="tile-cta" aria-hidden="true">View project</span>
           <span class="open" aria-hidden="true">↗</span>
           <div class="tile-shot"><img class="tile-cover" src="assets/work/design-04.webp" width="736" height="920" alt="Biroé UV sunscreen campaign design" loading="lazy" decoding="async"></div>
           <div class="tile-content"><small>Beauty · Campaign design</small><h3>Biroé UV</h3><p>Sunscreen storytelling with a clear SPF message.</p></div>
         </article>
         <article class="tile" data-title="Tenxix Acne Serum" data-copy="A serum offer led by strong product visibility, a short benefit statement and a direct call to action in the brand's purple palette." data-image="assets/work/design-05.webp">
           <div class="tile-ambient" style="background-image:url('assets/work/design-05.webp')" aria-hidden="true"></div>
+          <span class="tile-cta" aria-hidden="true">View project</span>
           <span class="open" aria-hidden="true">↗</span>
           <div class="tile-shot"><img class="tile-cover" src="assets/work/design-05.webp" width="736" height="920" alt="Tenxix acne serum product promotion design" loading="lazy" decoding="async"></div>
           <div class="tile-content"><small>Beauty · Product promotion</small><h3>Tenxix Acne Serum</h3><p>A product offer built to stop the scroll.</p></div>
         </article>
         <article class="tile" data-title="Comfort Spa &amp; Wellness" data-copy="Body-care creative with a soft, tactile product story, built to introduce a comfort collection and guide people to shop it." data-image="assets/work/design-06.webp">
           <div class="tile-ambient" style="background-image:url('assets/work/design-06.webp')" aria-hidden="true"></div>
+          <span class="tile-cta" aria-hidden="true">View project</span>
           <span class="open" aria-hidden="true">↗</span>
           <div class="tile-shot"><img class="tile-cover" src="assets/work/design-06.webp" width="675" height="1200" alt="Comfort Spa and Wellness hand cream design" loading="lazy" decoding="async"></div>
           <div class="tile-content"><small>Wellness · Product promotion</small><h3>Comfort Spa &amp; Wellness</h3><p>Body-care content with a soft, tactile story.</p></div>
         </article>
         <article class="tile" data-title="X Shoe Brand — Mid-Year Sale" data-copy="A mid-year sale graphic that leads with the offer, keeps the product prominent and closes with a clear shop prompt." data-image="assets/work/design-07.webp">
           <div class="tile-ambient" style="background-image:url('assets/work/design-07.webp')" aria-hidden="true"></div>
+          <span class="tile-cta" aria-hidden="true">View project</span>
           <span class="open" aria-hidden="true">↗</span>
           <div class="tile-shot"><img class="tile-cover" src="assets/work/design-07.webp" width="1200" height="1200" alt="X Shoe Brand mid-year shoe sale design" loading="lazy" decoding="async"></div>
           <div class="tile-content"><small>Retail · Promotional design</small><h3>X Shoe Brand — Mid-Year Sale</h3><p>Sale creative designed to catch attention.</p></div>
         </article>
         <article class="tile" data-title="X Shoe Brand — Welcome to July" data-copy="A seasonal brand post in the brand's bold orange palette, giving the new month a warm, confident opening." data-image="assets/work/design-08.webp">
           <div class="tile-ambient" style="background-image:url('assets/work/design-08.webp')" aria-hidden="true"></div>
+          <span class="tile-cta" aria-hidden="true">View project</span>
           <span class="open" aria-hidden="true">↗</span>
           <div class="tile-shot"><img class="tile-cover" src="assets/work/design-08.webp" width="960" height="1200" alt="X Shoe Brand welcome to July design" loading="lazy" decoding="async"></div>
           <div class="tile-content"><small>Retail · Seasonal campaign</small><h3>X Shoe Brand — Welcome to July</h3><p>A seasonal post in the brand's own palette.</p></div>
         </article>
         <article class="tile" data-title="Skyline Travel &amp; Tours" data-copy="A destination-led travel flyer combining destination imagery, package details and a prominent booking prompt in a bright blue style." data-image="assets/work/design-09.webp">
           <div class="tile-ambient" style="background-image:url('assets/work/design-09.webp')" aria-hidden="true"></div>
+          <span class="tile-cta" aria-hidden="true">View project</span>
           <span class="open" aria-hidden="true">↗</span>
           <div class="tile-shot"><img class="tile-cover" src="assets/work/design-09.webp" width="1200" height="1200" alt="Skyline Travel and Tours destination design" loading="lazy" decoding="async"></div>
           <div class="tile-content"><small>Travel · Campaign design</small><h3>Skyline Travel &amp; Tours</h3><p>Travel storytelling with a clear information hierarchy.</p></div>
         </article>
         <article class="tile" data-title="Movement, Made Clear" data-copy="A four-panel educational carousel on everyday pain, held together by one visual system, concise headlines and clear supporting information." data-image="assets/work/design-10.webp">
           <div class="tile-ambient" style="background-image:url('assets/work/design-10.webp')" aria-hidden="true"></div>
+          <span class="tile-cta" aria-hidden="true">View project</span>
           <span class="open" aria-hidden="true">↗</span>
           <div class="tile-shot"><img class="tile-cover" src="assets/work/design-10.webp" width="1200" height="1200" alt="Movement, Made Clear four-panel healthcare carousel" loading="lazy" decoding="async"></div>
           <div class="tile-content"><small>Healthcare · Carousel design</small><h3>Movement, Made Clear</h3><p>Educational content with a strong visual rhythm.</p></div>
         </article>
         <article class="tile" data-title="Core Forge" data-copy="Strength-training content built around a no-shortcuts message, using bold type and diagonal colour blocks to carry the energy of the workout." data-image="assets/work/design-11.webp">
           <div class="tile-ambient" style="background-image:url('assets/work/design-11.webp')" aria-hidden="true"></div>
+          <span class="tile-cta" aria-hidden="true">View project</span>
           <span class="open" aria-hidden="true">↗</span>
           <div class="tile-shot"><img class="tile-cover" src="assets/work/design-11.webp" width="1200" height="1200" alt="Core Forge strength training design" loading="lazy" decoding="async"></div>
           <div class="tile-content"><small>Fitness · Brand content</small><h3>Core Forge</h3><p>Fitness content with a hard-working message.</p></div>
         </article>
         <article class="tile" data-title="Premium Omega-3" data-copy="Supplement education laid out as clear benefits and daily guidance, so a product range reads quickly on a crowded feed." data-image="assets/work/design-12.webp">
           <div class="tile-ambient" style="background-image:url('assets/work/design-12.webp')" aria-hidden="true"></div>
+          <span class="tile-cta" aria-hidden="true">View project</span>
           <span class="open" aria-hidden="true">↗</span>
           <div class="tile-shot"><img class="tile-cover" src="assets/work/design-12.webp" width="900" height="1200" alt="Premium Omega-3 supplement education design" loading="lazy" decoding="async"></div>
           <div class="tile-content"><small>Health · Product education</small><h3>Premium Omega-3</h3><p>Benefits and daily guidance, kept simple.</p></div>
         </article>
         <article class="tile" data-title="Food Hut" data-copy="A burger menu carousel with product-first imagery and short copy, built to make the food the loudest thing on the page." data-image="assets/work/design-13.webp">
           <div class="tile-ambient" style="background-image:url('assets/work/design-13.webp')" aria-hidden="true"></div>
+          <span class="tile-cta" aria-hidden="true">View project</span>
           <span class="open" aria-hidden="true">↗</span>
           <div class="tile-shot"><img class="tile-cover" src="assets/work/design-13.webp" width="894" height="1200" alt="Food Hut burger menu carousel design" loading="lazy" decoding="async"></div>
           <div class="tile-content"><small>Food · Menu content</small><h3>Food Hut</h3><p>A menu carousel led by the product.</p></div>
         </article>
         <article class="tile" data-title="Tenxix — Hello March" data-copy="A monthly brand post made for Nigerian skin, pairing a soft product-led layout with a warm, familiar message." data-image="assets/work/design-14.webp">
           <div class="tile-ambient" style="background-image:url('assets/work/design-14.webp')" aria-hidden="true"></div>
+          <span class="tile-cta" aria-hidden="true">View project</span>
           <span class="open" aria-hidden="true">↗</span>
           <div class="tile-shot"><img class="tile-cover" src="assets/work/design-14.webp" width="736" height="920" alt="Tenxix Hello March beauty brand design" loading="lazy" decoding="async"></div>
           <div class="tile-content"><small>Beauty · Brand campaign</small><h3>Tenxix — Hello March</h3><p>A warm monthly message for the brand's audience.</p></div>
         </article>
+        </div>
+        <button class="rail-btn rail-next" type="button" aria-label="Next projects" aria-controls="workRail">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
       </div>
     </section>
 
@@ -231,26 +301,134 @@
   <footer class="wrap"><div class="foot"><span class="brand">HERITAGE <b>SAMUEL</b></span><span>Social media management · Content creation</span><span>© <span id="year"></span> Heritage Samuel</span></div></footer>
 
   <dialog id="projectDialog">
-    <button class="dialog-close" onclick="document.getElementById('projectDialog').close()">Close ×</button>
+    <button class="dialog-close" type="button">Close ×</button>
     <div class="dialog-shot"><img id="dialogImage" src="assets/work/design-01.webp" alt=""></div>
     <div class="kicker">Selected work</div><h2 id="dialogTitle"></h2><p id="dialogCopy"></p>
     <a class="btn secondary" href="https://dhstudios11.pixieset.com/socialmediadesignforwellnessandcoaches/" target="_blank" rel="noopener">View portfolio collection ↗</a>
   </dialog>
   <script>
-    document.getElementById("year").textContent = new Date().getFullYear();
-    document.querySelectorAll(".tile").forEach(card => {
-      card.tabIndex = 0; card.setAttribute("role","button"); card.setAttribute("aria-label","View " + card.dataset.title);
-      const open = () => {
-        const image = document.getElementById("dialogImage");
-        image.src = card.dataset.image;
-        image.alt = card.dataset.title + " — full design";
-        document.getElementById("dialogTitle").textContent = card.dataset.title;
-        document.getElementById("dialogCopy").textContent = card.dataset.copy;
-        document.getElementById("projectDialog").showModal();
-      };
-      card.addEventListener("click",open);
-      card.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();open();}});
-    });
+    (function () {
+      var doc = document.documentElement;
+      var reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+      var motion = function () { return reduced.matches ? "auto" : "smooth"; };
+
+      document.getElementById("year").textContent = new Date().getFullYear();
+
+      /* Navigation: transparent to dark as the page scrolls */
+      var shell = document.querySelector(".nav-shell");
+      if (shell) {
+        var setStuck = function () { shell.classList.toggle("is-stuck", window.scrollY > 10); };
+        setStuck();
+        window.addEventListener("scroll", setStuck, { passive: true });
+      }
+
+      /* Project rows: arrow controls, smooth scrolling and swipe */
+      Array.prototype.forEach.call(document.querySelectorAll(".row"), function (row) {
+        var rail = row.querySelector(".rail");
+        var prev = row.querySelector(".rail-prev");
+        var next = row.querySelector(".rail-next");
+        if (!rail) return;
+        var step = function () {
+          var card = rail.querySelector(".tile");
+          return card ? Math.round(card.getBoundingClientRect().width * 2 + 34) : Math.round(rail.clientWidth * 0.8);
+        };
+        var scrollBy = function (left) { rail.scrollBy({ left: left, behavior: motion() }); };
+        var update = function () {
+          var max = rail.scrollWidth - rail.clientWidth - 2;
+          row.classList.toggle("at-start", rail.scrollLeft <= 2);
+          row.classList.toggle("at-end", rail.scrollLeft >= max);
+        };
+        if (prev) prev.addEventListener("click", function () { scrollBy(-step()); });
+        if (next) next.addEventListener("click", function () { scrollBy(step()); });
+        rail.addEventListener("scroll", update, { passive: true });
+        rail.addEventListener("keydown", function (e) {
+          if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+          e.preventDefault();
+          scrollBy(e.key === "ArrowRight" ? step() : -step());
+        });
+        window.addEventListener("resize", update);
+        update();
+      });
+
+      /* Scroll reveals: fade and rise once, when a section enters the viewport */
+      var revealSel = ".section-head > div > *, .section-head > p, .split-copy > *, .work-board, .service, .step, .cta > *, .rail .tile";
+      if ("IntersectionObserver" in window && !reduced.matches) {
+        doc.classList.add("reveal");
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (!entry.isIntersecting) return;
+            var el = entry.target;
+            io.unobserve(el);
+            el.classList.add("in");
+            var d = parseFloat(el.style.getPropertyValue("--d")) || 0;
+            setTimeout(function () { el.classList.remove("js-reveal", "in"); }, d + 950);
+          });
+        }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
+
+        Array.prototype.forEach.call(document.querySelectorAll(revealSel), function (el) {
+          var i = 0;
+          if (el.parentElement) {
+            Array.prototype.some.call(el.parentElement.children, function (sib) {
+              if (sib === el) return true;
+              if (sib.matches && sib.matches(revealSel)) i++;
+              return false;
+            });
+          }
+          el.style.setProperty("--d", Math.min(i, 4) * 70 + "ms");
+          el.classList.add("js-reveal");
+          io.observe(el);
+        });
+      }
+
+      /* Project preview dialog: fade and scale in and out */
+      var dialog = document.getElementById("projectDialog");
+      var dialogImage = document.getElementById("dialogImage");
+      var dialogTitle = document.getElementById("dialogTitle");
+      var dialogCopy = document.getElementById("dialogCopy");
+      var closing = false;
+      var closeTimer;
+
+      function finishClose() {
+        if (!closing) return;
+        closing = false;
+        clearTimeout(closeTimer);
+        dialog.removeEventListener("animationend", onAnimationEnd);
+        dialog.classList.remove("closing");
+        dialog.close();
+      }
+      function onAnimationEnd(e) { if (e.target === dialog) finishClose(); }
+
+      function closeProject() {
+        if (!dialog.open || closing) return;
+        if (reduced.matches) { dialog.close(); return; }
+        closing = true;
+        dialog.classList.add("closing");
+        dialog.addEventListener("animationend", onAnimationEnd);
+        closeTimer = setTimeout(finishClose, 400);
+      }
+
+      function openProject(card) {
+        if (dialog.open) { dialog.classList.remove("closing"); closing = false; dialog.close(); }
+        dialogImage.src = card.dataset.image;
+        dialogImage.alt = card.dataset.title + " — full design";
+        dialogTitle.textContent = card.dataset.title;
+        dialogCopy.textContent = card.dataset.copy;
+        dialog.showModal();
+      }
+
+      dialog.querySelector(".dialog-close").addEventListener("click", closeProject);
+      dialog.addEventListener("cancel", function (e) { e.preventDefault(); closeProject(); });
+
+      Array.prototype.forEach.call(document.querySelectorAll(".tile"), function (card) {
+        card.tabIndex = 0;
+        card.setAttribute("role", "button");
+        card.setAttribute("aria-label", "View " + card.dataset.title);
+        card.addEventListener("click", function () { openProject(card); });
+        card.addEventListener("keydown", function (e) {
+          if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openProject(card); }
+        });
+      });
+    })();
   </script>
 </body>
 </html>
