@@ -19,36 +19,37 @@
     .eyebrow{color:#ff6671;text-transform:uppercase;letter-spacing:.18em;font-size:.74rem;font-weight:700;display:flex;align-items:center;gap:10px}.eyebrow:before{content:"";width:26px;height:2px;background:var(--red)}
     h1,h2,h3,p{margin-top:0}h1{font:700 clamp(3.1rem,6vw,5.5rem)/.98 "Space Grotesk",sans-serif;letter-spacing:-.065em;margin:23px 0 22px;max-width:760px}
     h1 span{color:var(--red)}.lead{font-size:1.08rem;color:#c4c5cc;max-width:590px;line-height:1.8}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
-    .hero-art{position:relative;background:linear-gradient(135deg,#27202a,#13161d 55%,#241017);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:0 25px 90px rgba(0,0,0,.45);transform:rotate(1.5deg)}
+    .hero-art{position:relative;background:linear-gradient(135deg,#27202a,#13161d 55%,#241017);border:1px solid var(--line);border-radius:18px;padding:14px;box-shadow:0 25px 90px rgba(0,0,0,.45);transform:rotate(1.5deg)}
     .hero-art:before{content:"";position:absolute;inset:-12px 18px 18px -12px;border:1px solid rgba(227,38,54,.35);border-radius:18px;z-index:-1}
-    .hero-art img{width:100%;height:auto;object-fit:contain;object-position:center;border-radius:10px}
+    .mosaic{display:flex;gap:10px;align-items:flex-start}.mosaic-col{flex:1;display:grid;gap:10px;min-width:0}
+    .mosaic img{width:100%;height:auto;object-fit:contain;border-radius:8px;background:#0d0e13}
     .art-label{display:flex;justify-content:space-between;gap:12px;padding:13px 3px 1px;color:#bbb;font-size:.72rem;letter-spacing:.13em;text-transform:uppercase}
     .section{padding:76px 0;border-top:1px solid var(--line)}.section-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:27px}
     .kicker{font-size:.72rem;color:#f36a75;letter-spacing:.18em;text-transform:uppercase;font-weight:700}.section h2{font:700 clamp(2rem,3.8vw,3.25rem)/1.05 "Space Grotesk",sans-serif;letter-spacing:-.05em;margin:10px 0 0}
     .section-head p{color:var(--muted);max-width:390px;margin:0;font-size:.94rem}
     .shelf{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
-    .tile{position:relative;min-height:330px;overflow:hidden;border-radius:12px;border:1px solid var(--line);background:#0d0e13;isolation:isolate;cursor:pointer;transition:transform .25s,border-color .25s}
+    .tile{position:relative;display:flex;flex-direction:column;overflow:hidden;border-radius:12px;border:1px solid var(--line);background:#0d0e13;isolation:isolate;cursor:pointer;transition:transform .25s,border-color .25s}
     .tile:hover,.tile:focus-visible{transform:translateY(-6px) scale(1.012);border-color:rgba(227,38,54,.6)}
-    .tile-ambient{position:absolute;inset:-12%;z-index:-2;background-size:cover;background-position:center;filter:blur(26px) saturate(1.15);opacity:.5;transform:scale(1.05);transition:transform .35s}
-    .tile:hover .tile-ambient{transform:scale(1.12)}
-    .tile:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(9,9,13,.28) 0%,rgba(9,9,13,.5) 42%,rgba(9,9,13,.96) 100%)}
-    .tile-shot{position:absolute;inset:14px 14px 106px;overflow:hidden}
-    .tile-cover{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;border-radius:6px;filter:drop-shadow(0 12px 30px rgba(0,0,0,.6))}
-    .tile-content{position:absolute;left:20px;right:20px;bottom:18px}.tile small{color:#ffadb3;text-transform:uppercase;letter-spacing:.16em;font-size:.66rem;font-weight:700}.tile h3{font:700 1.55rem/1.08 "Space Grotesk",sans-serif;margin:8px 0 7px}.tile p{color:#d1d1d6;font-size:.85rem;margin:0;max-width:300px}
-    .tile .open{position:absolute;right:17px;top:17px;width:36px;height:36px;border:1px solid rgba(255,255,255,.3);border-radius:50%;display:grid;place-items:center;background:rgba(0,0,0,.28);color:#fff}
-    .tile-mark{position:absolute;top:25px;left:22px;font:700 2rem "Space Grotesk",sans-serif;color:rgba(255,255,255,.85);letter-spacing:-.08em}
-    .split{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:center}.work-board{border:1px solid var(--line);border-radius:14px;background:#14151b;padding:12px;box-shadow:0 20px 60px rgba(0,0,0,.25)}.work-board img{border-radius:8px;width:100%;height:auto}
+    .tile-ambient{position:absolute;inset:0;z-index:-2;background-size:cover;background-position:center;filter:blur(26px) saturate(1.15);opacity:.5;transform:scale(1.08);transition:transform .35s}
+    .tile:hover .tile-ambient{transform:scale(1.16)}
+    .tile:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(9,9,13,.18) 0%,rgba(9,9,13,.42) 45%,rgba(9,9,13,.97) 100%)}
+    .tile-shot{position:relative;aspect-ratio:4/5;padding:14px 14px 0}
+    .tile-cover{width:100%;height:100%;object-fit:contain;object-position:center;border-radius:6px;filter:drop-shadow(0 12px 30px rgba(0,0,0,.6))}
+    .tile-content{position:relative;padding:16px 20px 20px;margin-top:auto}.tile small{color:#ffadb3;text-transform:uppercase;letter-spacing:.16em;font-size:.66rem;font-weight:700}.tile h3{font:700 1.3rem/1.14 "Space Grotesk",sans-serif;margin:8px 0 7px}.tile p{color:#d1d1d6;font-size:.85rem;margin:0;max-width:300px}
+    .tile .open{position:absolute;right:14px;top:14px;width:34px;height:34px;border:1px solid rgba(255,255,255,.35);border-radius:50%;display:grid;place-items:center;background:rgba(9,9,13,.55);color:#fff;z-index:1}
+    .split{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:center}.work-board{border:1px solid var(--line);border-radius:14px;background:#14151b;padding:12px;box-shadow:0 20px 60px rgba(0,0,0,.25)}
+    .board-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.work-board img{border-radius:8px;width:100%;height:auto;object-fit:contain}
     .split-copy p{color:#bfc0c8;line-height:1.85}.tags{display:flex;gap:9px;flex-wrap:wrap;margin:22px 0}.tag{font-size:.76rem;color:#ddd;background:#20222a;border:1px solid var(--line);padding:7px 11px;border-radius:40px}
     .services{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.service{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:22px;min-height:175px}.service .num{color:var(--red);font:700 .8rem "Space Grotesk"}.service h3{font:600 1.1rem "Space Grotesk";margin:11px 0 7px}.service p{color:var(--muted);font-size:.88rem;margin:0}
     .process{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}.step{border-top:2px solid var(--red);padding-top:18px}.step strong{font:700 1.5rem "Space Grotesk"}.step h3{margin:7px 0;font:600 1.1rem "Space Grotesk"}.step p{color:var(--muted);font-size:.9rem}
     .cta{padding:54px;border:1px solid rgba(227,38,54,.35);border-radius:16px;background:radial-gradient(ellipse at 90% 10%,rgba(227,38,54,.2),transparent 44%),#14151b;display:flex;justify-content:space-between;align-items:center;gap:25px}
     .cta h2{font:700 clamp(2rem,4vw,3.4rem)/1.05 "Space Grotesk";letter-spacing:-.05em;margin:8px 0 12px}.cta p{color:#b9bbc4;margin:0}
     footer{padding:30px 0 42px;color:#888b95;font-size:.82rem}.foot{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:22px}
-    dialog{max-width:min(460px,calc(100% - 28px));border:1px solid #454751;background:#15161d;color:#f8f8f9;border-radius:14px;padding:24px;box-shadow:0 30px 100px #000}dialog::backdrop{background:rgba(0,0,0,.82);backdrop-filter:blur(4px)}dialog h2{font:700 1.8rem "Space Grotesk"}dialog p{color:#c0c1c9}.dialog-close{float:right;border:1px solid var(--line);background:#252730;color:#fff;border-radius:7px;padding:7px 11px;cursor:pointer}
+    dialog{width:fit-content;max-width:min(960px,calc(100% - 28px));max-height:calc(100% - 32px);border:1px solid #454751;background:#15161d;color:#f8f8f9;border-radius:14px;padding:24px;box-shadow:0 30px 100px #000}dialog::backdrop{background:rgba(0,0,0,.82);backdrop-filter:blur(4px)}dialog h2{font:700 1.8rem "Space Grotesk"}dialog p{color:#c0c1c9;max-width:640px}.dialog-close{float:right;border:1px solid var(--line);background:#252730;color:#fff;border-radius:7px;padding:7px 11px;cursor:pointer}
     .dialog-shot{background:#0b0c11;border:1px solid var(--line);border-radius:10px;padding:10px;display:grid;place-items:center;margin:34px 0 16px}
-    .dialog-shot img{width:min(100%,320px);height:auto;object-fit:contain;border-radius:6px}
+    .dialog-shot img{width:auto;height:auto;max-width:100%;max-height:78vh;object-fit:contain;border-radius:6px}
     @media(max-width:850px){.hero{grid-template-columns:1fr;min-height:0;padding:64px 0}.hero-art{max-width:520px;width:90%;margin:8px auto 0}.shelf{grid-template-columns:repeat(2,1fr)}.split{grid-template-columns:1fr;gap:32px}.services{grid-template-columns:repeat(2,1fr)}}
-    @media(max-width:560px){.wrap{width:min(calc(100% - 30px),var(--max))}.topbar{height:68px}.nav{gap:12px;font-size:.78rem}.nav a:not(.nav-cta){display:none}.nav-cta{padding:9px 12px}.hero{padding:52px 0 60px;gap:26px}h1{font-size:clamp(3rem,15vw,4.4rem)}.lead{font-size:1rem}.section{padding:58px 0}.section-head{display:block}.section-head p{margin-top:12px}.shelf{grid-template-columns:1fr}.services,.process{grid-template-columns:1fr}.cta{padding:28px;display:block}.cta .btn{margin-top:20px}.hero-art{width:100%}dialog{padding:18px}.dialog-shot{margin-top:30px}}
+    @media(max-width:560px){.wrap{width:min(calc(100% - 30px),var(--max))}.topbar{height:68px}.nav{gap:12px;font-size:.78rem}.nav a:not(.nav-cta){display:none}.nav-cta{padding:9px 12px}.hero{padding:52px 0 60px;gap:26px}h1{font-size:clamp(3rem,15vw,4.4rem)}.lead{font-size:1rem}.section{padding:58px 0}.section-head{display:block}.section-head p{margin-top:12px}.shelf{grid-template-columns:1fr}.services,.process{grid-template-columns:1fr}.cta{padding:28px;display:block}.cta .btn{margin-top:20px}.hero-art{width:100%}dialog{padding:18px}.dialog-shot{margin-top:30px}.dialog-shot img{max-height:62vh}}
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
   </style>
 </head>
@@ -73,58 +74,122 @@
         </div>
       </div>
       <div class="hero-art">
-        <img src="assets/heritage-work.webp" width="350" height="390" alt="A collection of original social media design samples by Heritage Samuel">
-        <div class="art-label"><span>Selected creative work</span><span>01 — 11</span></div>
+        <div class="mosaic">
+          <div class="mosaic-col">
+            <img src="assets/work/design-09.webp" width="1200" height="1200" alt="Skyline Travel & Tours destination design by Heritage Samuel">
+            <img src="assets/work/design-03.webp" width="736" height="920" alt="Skintific Pure Stella product design by Heritage Samuel">
+          </div>
+          <div class="mosaic-col">
+            <img src="assets/work/design-07.webp" width="1200" height="1200" alt="X Shoe Brand mid-year sale design by Heritage Samuel">
+            <img src="assets/work/design-05.webp" width="736" height="920" alt="Tenxix acne serum product design by Heritage Samuel">
+          </div>
+        </div>
+        <div class="art-label"><span>Selected creative work</span><span>01 — 14</span></div>
       </div>
     </section>
 
     <section id="work" class="section">
       <div class="section-head">
         <div><div class="kicker">Now showing</div><h2>Selected productions.</h2></div>
-        <p>A selection of original design work across wellness, healthcare, beauty, retail and travel.</p>
+        <p>A selection of original design work across wellness, healthcare, beauty, retail, travel and food.</p>
       </div>
       <div class="shelf">
-        <article class="tile" data-title="The Wellness Planner" data-copy="A content-planning dashboard concept created for a life-coaching brand. The design focuses on clear monthly planning, platform mix, content formats and publishing status." data-image="assets/work/wellness-planner.png">
-          <div class="tile-ambient" style="background-image:url('assets/work/wellness-planner.png')" aria-hidden="true"></div>
-          <div class="tile-shot"><img class="tile-cover" src="assets/work/wellness-planner.png" width="117" height="130" alt="The Wellness Planner — content-planning dashboard design" loading="lazy" decoding="async"></div>
-          <div class="tile-mark">01</div><span class="open">↗</span>
-          <div class="tile-content"><small>Planning · Content systems</small><h3>The Wellness Planner</h3><p>Making content feel organised and intentional.</p></div>
+        <article class="tile" data-title="The Fit Coach Content Planner" data-copy="A monthly content planner built around platform, content format and publishing status, created for a fitness coaching brand." data-image="assets/work/design-01.webp">
+          <div class="tile-ambient" style="background-image:url('assets/work/design-01.webp')" aria-hidden="true"></div>
+          <span class="open" aria-hidden="true">↗</span>
+          <div class="tile-shot"><img class="tile-cover" src="assets/work/design-01.webp" width="720" height="1080" alt="The Fit Coach monthly content planner design" loading="lazy" decoding="async"></div>
+          <div class="tile-content"><small>Planning · Content systems</small><h3>The Fit Coach Content Planner</h3><p>Making content feel organised and intentional.</p></div>
         </article>
-        <article class="tile" data-title="Movement, Made Clear" data-copy="A four-panel educational social carousel for a physical-therapy theme, using a consistent blue visual system, concise headlines and clear supporting information." data-image="assets/work/movement-made-clear.png">
-          <div class="tile-ambient" style="background-image:url('assets/work/movement-made-clear.png')" aria-hidden="true"></div>
-          <div class="tile-shot"><img class="tile-cover" src="assets/work/movement-made-clear.png" width="117" height="122" alt="Movement, Made Clear — four-panel posture and movement carousel" loading="lazy" decoding="async"></div>
-          <div class="tile-mark">02</div><span class="open">↗</span>
+        <article class="tile" data-title="Better Mindset Planner" data-copy="A content-planning dashboard that brings posts, views and pending work together, giving a life-coaching brand one clear monthly overview." data-image="assets/work/design-02.webp">
+          <div class="tile-ambient" style="background-image:url('assets/work/design-02.webp')" aria-hidden="true"></div>
+          <span class="open" aria-hidden="true">↗</span>
+          <div class="tile-shot"><img class="tile-cover" src="assets/work/design-02.webp" width="1028" height="1080" alt="Better Mindset content planning dashboard design" loading="lazy" decoding="async"></div>
+          <div class="tile-content"><small>Planning · Content systems</small><h3>Better Mindset Planner</h3><p>A clear monthly overview of the content plan.</p></div>
+        </article>
+        <article class="tile" data-title="Skintific Pure Stella" data-copy="A product-led toner design built on a fresh green palette, with the product benefit leading the layout and a direct order prompt." data-image="assets/work/design-03.webp">
+          <div class="tile-ambient" style="background-image:url('assets/work/design-03.webp')" aria-hidden="true"></div>
+          <span class="open" aria-hidden="true">↗</span>
+          <div class="tile-shot"><img class="tile-cover" src="assets/work/design-03.webp" width="736" height="920" alt="Skintific Pure Stella toner product design" loading="lazy" decoding="async"></div>
+          <div class="tile-content"><small>Beauty · Product promotion</small><h3>Skintific Pure Stella</h3><p>Product-led creative for a skincare launch.</p></div>
+        </article>
+        <article class="tile" data-title="Biroé UV" data-copy="A sunscreen campaign that pairs lifestyle imagery with a clear SPF message, keeping the brand voice light and summery throughout." data-image="assets/work/design-04.webp">
+          <div class="tile-ambient" style="background-image:url('assets/work/design-04.webp')" aria-hidden="true"></div>
+          <span class="open" aria-hidden="true">↗</span>
+          <div class="tile-shot"><img class="tile-cover" src="assets/work/design-04.webp" width="736" height="920" alt="Biroé UV sunscreen campaign design" loading="lazy" decoding="async"></div>
+          <div class="tile-content"><small>Beauty · Campaign design</small><h3>Biroé UV</h3><p>Sunscreen storytelling with a clear SPF message.</p></div>
+        </article>
+        <article class="tile" data-title="Tenxix Acne Serum" data-copy="A serum offer led by strong product visibility, a short benefit statement and a direct call to action in the brand's purple palette." data-image="assets/work/design-05.webp">
+          <div class="tile-ambient" style="background-image:url('assets/work/design-05.webp')" aria-hidden="true"></div>
+          <span class="open" aria-hidden="true">↗</span>
+          <div class="tile-shot"><img class="tile-cover" src="assets/work/design-05.webp" width="736" height="920" alt="Tenxix acne serum product promotion design" loading="lazy" decoding="async"></div>
+          <div class="tile-content"><small>Beauty · Product promotion</small><h3>Tenxix Acne Serum</h3><p>A product offer built to stop the scroll.</p></div>
+        </article>
+        <article class="tile" data-title="Comfort Spa &amp; Wellness" data-copy="Body-care creative with a soft, tactile product story, built to introduce a comfort collection and guide people to shop it." data-image="assets/work/design-06.webp">
+          <div class="tile-ambient" style="background-image:url('assets/work/design-06.webp')" aria-hidden="true"></div>
+          <span class="open" aria-hidden="true">↗</span>
+          <div class="tile-shot"><img class="tile-cover" src="assets/work/design-06.webp" width="675" height="1200" alt="Comfort Spa and Wellness hand cream design" loading="lazy" decoding="async"></div>
+          <div class="tile-content"><small>Wellness · Product promotion</small><h3>Comfort Spa &amp; Wellness</h3><p>Body-care content with a soft, tactile story.</p></div>
+        </article>
+        <article class="tile" data-title="X Shoe Brand — Mid-Year Sale" data-copy="A mid-year sale graphic that leads with the offer, keeps the product prominent and closes with a clear shop prompt." data-image="assets/work/design-07.webp">
+          <div class="tile-ambient" style="background-image:url('assets/work/design-07.webp')" aria-hidden="true"></div>
+          <span class="open" aria-hidden="true">↗</span>
+          <div class="tile-shot"><img class="tile-cover" src="assets/work/design-07.webp" width="1200" height="1200" alt="X Shoe Brand mid-year shoe sale design" loading="lazy" decoding="async"></div>
+          <div class="tile-content"><small>Retail · Promotional design</small><h3>X Shoe Brand — Mid-Year Sale</h3><p>Sale creative designed to catch attention.</p></div>
+        </article>
+        <article class="tile" data-title="X Shoe Brand — Welcome to July" data-copy="A seasonal brand post in the brand's bold orange palette, giving the new month a warm, confident opening." data-image="assets/work/design-08.webp">
+          <div class="tile-ambient" style="background-image:url('assets/work/design-08.webp')" aria-hidden="true"></div>
+          <span class="open" aria-hidden="true">↗</span>
+          <div class="tile-shot"><img class="tile-cover" src="assets/work/design-08.webp" width="960" height="1200" alt="X Shoe Brand welcome to July design" loading="lazy" decoding="async"></div>
+          <div class="tile-content"><small>Retail · Seasonal campaign</small><h3>X Shoe Brand — Welcome to July</h3><p>A seasonal post in the brand's own palette.</p></div>
+        </article>
+        <article class="tile" data-title="Skyline Travel &amp; Tours" data-copy="A destination-led travel flyer combining destination imagery, package details and a prominent booking prompt in a bright blue style." data-image="assets/work/design-09.webp">
+          <div class="tile-ambient" style="background-image:url('assets/work/design-09.webp')" aria-hidden="true"></div>
+          <span class="open" aria-hidden="true">↗</span>
+          <div class="tile-shot"><img class="tile-cover" src="assets/work/design-09.webp" width="1200" height="1200" alt="Skyline Travel and Tours destination design" loading="lazy" decoding="async"></div>
+          <div class="tile-content"><small>Travel · Campaign design</small><h3>Skyline Travel &amp; Tours</h3><p>Travel storytelling with a clear information hierarchy.</p></div>
+        </article>
+        <article class="tile" data-title="Movement, Made Clear" data-copy="A four-panel educational carousel on everyday pain, held together by one visual system, concise headlines and clear supporting information." data-image="assets/work/design-10.webp">
+          <div class="tile-ambient" style="background-image:url('assets/work/design-10.webp')" aria-hidden="true"></div>
+          <span class="open" aria-hidden="true">↗</span>
+          <div class="tile-shot"><img class="tile-cover" src="assets/work/design-10.webp" width="1200" height="1200" alt="Movement, Made Clear four-panel healthcare carousel" loading="lazy" decoding="async"></div>
           <div class="tile-content"><small>Healthcare · Carousel design</small><h3>Movement, Made Clear</h3><p>Educational content with a strong visual rhythm.</p></div>
         </article>
-        <article class="tile" data-title="The Glow Edit" data-copy="A beauty and skincare promotional design collection exploring product visibility, campaign messaging and a consistent purple brand palette." data-image="assets/work/glow-edit.png">
-          <div class="tile-ambient" style="background-image:url('assets/work/glow-edit.png')" aria-hidden="true"></div>
-          <div class="tile-shot"><img class="tile-cover" src="assets/work/glow-edit.png" width="117" height="122" alt="The Glow Edit — purple skincare campaign designs" loading="lazy" decoding="async"></div>
-          <div class="tile-mark">03</div><span class="open">↗</span>
-          <div class="tile-content"><small>Beauty · Product promotion</small><h3>The Glow Edit</h3><p>Product-led creative for skincare content.</p></div>
+        <article class="tile" data-title="Core Forge" data-copy="Strength-training content built around a no-shortcuts message, using bold type and diagonal colour blocks to carry the energy of the workout." data-image="assets/work/design-11.webp">
+          <div class="tile-ambient" style="background-image:url('assets/work/design-11.webp')" aria-hidden="true"></div>
+          <span class="open" aria-hidden="true">↗</span>
+          <div class="tile-shot"><img class="tile-cover" src="assets/work/design-11.webp" width="1200" height="1200" alt="Core Forge strength training design" loading="lazy" decoding="async"></div>
+          <div class="tile-content"><small>Fitness · Brand content</small><h3>Core Forge</h3><p>Fitness content with a hard-working message.</p></div>
         </article>
-        <article class="tile" data-title="The X Shoe Brand" data-copy="A bold promotional graphic for a footwear sale, combining an energetic colour palette, a prominent offer and a clear shopping call to action." data-image="assets/work/x-shoe-brand.png">
-          <div class="tile-ambient" style="background-image:url('assets/work/x-shoe-brand.png')" aria-hidden="true"></div>
-          <div class="tile-shot"><img class="tile-cover" src="assets/work/x-shoe-brand.png" width="116" height="130" alt="The X Shoe Brand — mid-year shoe sale promotional graphic" loading="lazy" decoding="async"></div>
-          <div class="tile-mark">04</div><span class="open">↗</span>
-          <div class="tile-content"><small>Retail · Promotional design</small><h3>The X Shoe Brand</h3><p>Sale creative designed to catch attention.</p></div>
+        <article class="tile" data-title="Premium Omega-3" data-copy="Supplement education laid out as clear benefits and daily guidance, so a product range reads quickly on a crowded feed." data-image="assets/work/design-12.webp">
+          <div class="tile-ambient" style="background-image:url('assets/work/design-12.webp')" aria-hidden="true"></div>
+          <span class="open" aria-hidden="true">↗</span>
+          <div class="tile-shot"><img class="tile-cover" src="assets/work/design-12.webp" width="900" height="1200" alt="Premium Omega-3 supplement education design" loading="lazy" decoding="async"></div>
+          <div class="tile-content"><small>Health · Product education</small><h3>Premium Omega-3</h3><p>Benefits and daily guidance, kept simple.</p></div>
         </article>
-        <article class="tile" data-title="The Nexora Collection" data-copy="A series of colourful fashion and e-commerce promotional posts built around product discovery, new arrivals and seasonal offers." data-image="assets/work/nexora-collection.png">
-          <div class="tile-ambient" style="background-image:url('assets/work/nexora-collection.png')" aria-hidden="true"></div>
-          <div class="tile-shot"><img class="tile-cover" src="assets/work/nexora-collection.png" width="116" height="122" alt="The Nexora Collection — nine-post fashion and retail grid" loading="lazy" decoding="async"></div>
-          <div class="tile-mark">05</div><span class="open">↗</span>
-          <div class="tile-content"><small>Fashion · E-commerce content</small><h3>The Nexora Collection</h3><p>A flexible visual system for retail posts.</p></div>
+        <article class="tile" data-title="Food Hut" data-copy="A burger menu carousel with product-first imagery and short copy, built to make the food the loudest thing on the page." data-image="assets/work/design-13.webp">
+          <div class="tile-ambient" style="background-image:url('assets/work/design-13.webp')" aria-hidden="true"></div>
+          <span class="open" aria-hidden="true">↗</span>
+          <div class="tile-shot"><img class="tile-cover" src="assets/work/design-13.webp" width="894" height="1200" alt="Food Hut burger menu carousel design" loading="lazy" decoding="async"></div>
+          <div class="tile-content"><small>Food · Menu content</small><h3>Food Hut</h3><p>A menu carousel led by the product.</p></div>
         </article>
-        <article class="tile" data-title="Skyline Travel" data-copy="A travel campaign flyer concept combining destination imagery, package details and a prominent campaign message in a bright blue visual style." data-image="assets/work/skyline-travel.png">
-          <div class="tile-ambient" style="background-image:url('assets/work/skyline-travel.png')" aria-hidden="true"></div>
-          <div class="tile-shot"><img class="tile-cover" src="assets/work/skyline-travel.png" width="117" height="130" alt="Skyline Travel — travel campaign flyer" loading="lazy" decoding="async"></div>
-          <div class="tile-mark">06</div><span class="open">↗</span>
-          <div class="tile-content"><small>Travel · Campaign design</small><h3>Skyline Travel</h3><p>Travel storytelling with clear information hierarchy.</p></div>
+        <article class="tile" data-title="Tenxix — Hello March" data-copy="A monthly brand post made for Nigerian skin, pairing a soft product-led layout with a warm, familiar message." data-image="assets/work/design-14.webp">
+          <div class="tile-ambient" style="background-image:url('assets/work/design-14.webp')" aria-hidden="true"></div>
+          <span class="open" aria-hidden="true">↗</span>
+          <div class="tile-shot"><img class="tile-cover" src="assets/work/design-14.webp" width="736" height="920" alt="Tenxix Hello March beauty brand design" loading="lazy" decoding="async"></div>
+          <div class="tile-content"><small>Beauty · Brand campaign</small><h3>Tenxix — Hello March</h3><p>A warm monthly message for the brand's audience.</p></div>
         </article>
       </div>
     </section>
 
     <section class="section split" id="about">
-      <div class="work-board"><img src="assets/heritage-work.webp" width="350" height="390" alt="Original social media design collection" loading="lazy"></div>
+      <div class="work-board">
+        <div class="board-grid">
+          <img src="assets/work/design-10.webp" width="1200" height="1200" alt="Healthcare carousel design" loading="lazy">
+          <img src="assets/work/design-11.webp" width="1200" height="1200" alt="Fitness brand design" loading="lazy">
+          <img src="assets/work/design-12.webp" width="900" height="1200" alt="Supplement education design" loading="lazy">
+          <img src="assets/work/design-13.webp" width="894" height="1200" alt="Food menu carousel design" loading="lazy">
+        </div>
+      </div>
       <div class="split-copy">
         <div class="kicker">The creative catalogue</div>
         <h2>Different industries. One thoughtful approach.</h2>
@@ -167,7 +232,7 @@
 
   <dialog id="projectDialog">
     <button class="dialog-close" onclick="document.getElementById('projectDialog').close()">Close ×</button>
-    <div class="dialog-shot"><img id="dialogImage" src="assets/work/wellness-planner.png" width="117" height="130" alt=""></div>
+    <div class="dialog-shot"><img id="dialogImage" src="assets/work/design-01.webp" alt=""></div>
     <div class="kicker">Selected work</div><h2 id="dialogTitle"></h2><p id="dialogCopy"></p>
     <a class="btn secondary" href="https://dhstudios11.pixieset.com/socialmediadesignforwellnessandcoaches/" target="_blank" rel="noopener">View portfolio collection ↗</a>
   </dialog>
